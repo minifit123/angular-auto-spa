@@ -1,0 +1,11 @@
+﻿<section class="auto-cars">
+  <h2>Доступні автомобілі</h2>
+  <ul>
+    @for (car of cars; track car.id) {
+      <li>
+        <strong>{{ car.brand }} {{ car.model }}</strong> ({{ car.year }}) —
+        {{ car.fuelType }} — {{ car.priceUsd }} $
+      </li>
+    }
+  </ul>
+</section>
