@@ -1,0 +1,29 @@
+﻿<article class="car-card">
+  <img [src]="car.imageUrl" [alt]="car.title" class="car-card__image" />
+
+  <div class="car-card__body">
+    <div class="car-card__top">
+      <h2 class="car-card__title">{{ car.title }}</h2>
+      <span class="car-card__status">{{ car.status }}</span>
+    </div>
+
+    <p class="car-card__description">{{ car.description }}</p>
+
+    <div class="car-card__meta">
+      <strong class="car-card__price">{{ car.price | number:'1.0-0' }} $</strong>
+      <span class="car-card__date">Дата: {{ car.releaseDate | date:'dd.MM.yyyy' }}</span>
+    </div>
+
+    <ul class="car-card__specs">
+      <li><strong>Двигун:</strong> {{ car.specs.engine }}</li>
+      <li><strong>КПП:</strong> {{ car.specs.transmission }}</li>
+      <li><strong>Пальне:</strong> {{ car.specs.fuelType }}</li>
+    </ul>
+
+    <div class="car-card__tags">
+      @for (tag of car.tags; track tag) {
+        <span class="car-card__tag">#{{ tag }}</span>
+      }
+    </div>
+  </div>
+</article>
