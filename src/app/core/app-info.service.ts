@@ -8,7 +8,7 @@ export class AppInfoService {
   getAppInfo(): AppInfo {
     return {
       title: 'АвтоСвіт SPA',
-      subtitle: 'Каталог та огляд автомобілів (Варіант №7)',
+      year: new Date().getFullYear(),
     };
   }
 }
