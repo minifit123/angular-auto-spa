@@ -10,6 +10,50 @@
   color: #0f172a;
 }
 
+.car-list__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.car-list__search,
+.car-list__select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.car-list__search {
+  min-width: 220px;
+}
+
+.car-list__reset-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.car-list__reset-btn:hover {
+  background: #cbd5e1;
+}
+
+.car-list__debug {
+  margin: 0;
+  width: 100%;
+  font-size: 13px;
+  color: #475569;
+}
+
 .car-list__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
