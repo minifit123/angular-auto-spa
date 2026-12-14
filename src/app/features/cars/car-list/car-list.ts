@@ -1,6 +1,7 @@
 ﻿import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
 import { Car, CarStatus } from '../../../shared/models/car.model';
 import { CarService } from '../../../shared/services/car';
 import { CarCard } from '../../../shared/components/car-card/car-card';
@@ -14,7 +15,7 @@ import { CarCard } from '../../../shared/components/car-card/car-card';
 export class CarList implements OnInit {
   private readonly carService = inject(CarService);
 
-  filteredProducts: Car[] = [];
+  products$!: Observable<Car[]>;
   searchQuery = '';
   selectedStatus: string = 'All';
 
@@ -22,14 +23,11 @@ export class CarList implements OnInit {
   readonly statusKeys = Object.keys(CarStatus) as Array<keyof typeof CarStatus>;
 
   ngOnInit(): void {
-    this.filteredProducts = this.carService.getAll();
+    this.products$ = this.carService.getAll();
   }
 
   filterItems(): void {
-    this.filteredProducts = this.carService.filterItems(
-      this.searchQuery,
-      this.selectedStatus
-    );
+    this.carService.filterItems(this.searchQuery, this.selectedStatus);
   }
 
   resetFilters(element: HTMLInputElement): void {
@@ -42,6 +40,5 @@ export class CarList implements OnInit {
   handleCardAction(id: number): void {
     console.log(`Користувач натиснув кнопку на товарі з ID: ${id}`);
     this.carService.deleteItem(id);
-    this.filterItems();
   }
 }

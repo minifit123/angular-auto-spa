@@ -35,9 +35,13 @@
     </p>
   </div>
 
-  <div class="car-list__grid">
-    @for (car of filteredProducts; track car.id) {
-      <auto-car-card [car]="car" (actionClick)="handleCardAction($event)" />
-    }
-  </div>
+  @if (products$ | async; as cars) {
+    <div class="car-list__grid">
+      @for (car of cars; track car.id) {
+        <auto-car-card [car]="car" (actionClick)="handleCardAction($event)" />
+      }
+    </div>
+  } @else {
+    <p class="car-list__loading">Завантаження автомобілів...</p>
+  }
 </section>
