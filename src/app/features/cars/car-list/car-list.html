@@ -1,9 +1,9 @@
-﻿<section class="car-list-section">
-  <h2 class="car-list-section__title">Каталог автомобілів</h2>
+﻿<section class="car-list">
+  <h1 class="car-list__title">Каталог автомобілів</h1>
 
-  <div class="car-grid">
+  <div class="car-list__grid">
     @for (car of cars; track car.id) {
-      <auto-car-card [car]="car" />
+      <auto-car-card [car]="car" (actionClick)="handleCardAction($event)" />
     }
   </div>
 </section>
