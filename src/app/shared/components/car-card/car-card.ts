@@ -1,6 +1,6 @@
-﻿import { Component, Input } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { Car } from '../../models/car.model';
+import { Car, CarStatus } from '../../models/car.model';
 
 @Component({
   selector: 'auto-car-card',
@@ -10,4 +10,11 @@ import { Car } from '../../models/car.model';
 })
 export class CarCard {
   @Input({ required: true }) car!: Car;
+  @Output() actionClick = new EventEmitter<number>();
+
+  readonly CarStatus = CarStatus;
+
+  onBtnClick(): void {
+    this.actionClick.emit(this.car.id);
+  }
 }

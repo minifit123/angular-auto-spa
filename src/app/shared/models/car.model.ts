@@ -19,5 +19,7 @@ export interface Car {
   releaseDate: Date;
   status: CarStatus;
   tags: string[];
-  specs: CarSpecs;
+  specs?: CarSpecs;
+  isDiscount?: boolean;
+  isFeatured?: boolean;
 }
