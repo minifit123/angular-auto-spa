@@ -1,8 +1,8 @@
-﻿import { Injectable, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, delay, of, tap, throwError } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import { Car } from '../models/car.model';
+import { Car, CarStatus } from '../models/car.model';
 import { FilterOptions } from '../models/filter-options.model';
 
 @Injectable({
@@ -44,13 +44,24 @@ export class CarService {
       });
   }
 
+  private resolveStatusFilter(status: string): string {
+    if (status === 'All') {
+      return 'All';
+    }
+    if (status in CarStatus) {
+      return CarStatus[status as keyof typeof CarStatus];
+    }
+    return status;
+  }
+
   private applyFilters(): void {
     const { query, status } = this.filterSubject$.value;
     const normalizedQuery = query.trim().toLowerCase();
+    const resolvedStatus = this.resolveStatusFilter(status);
 
     const filteredResult = this.items.filter((item) => {
       const matchesTitle = item.title.toLowerCase().includes(normalizedQuery);
-      const matchesStatus = status === 'All' || String(item.status) === status;
+      const matchesStatus = resolvedStatus === 'All' || String(item.status) === resolvedStatus;
 
       return matchesTitle && matchesStatus;
     });
