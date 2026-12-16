@@ -1,4 +1,4 @@
-﻿<section class="car-list">
+<section class="car-list">
   <h1 class="car-list__title">Каталог автомобілів</h1>
 
   <div class="car-list__toolbar">
@@ -30,7 +30,9 @@
       Очистити фільтри
     </button>
 
-    <a routerLink="/car/new" class="car-list__add-btn">+ Додати новий</a>
+    @if (isLoggedIn$ | async) {
+      <a routerLink="/car/new" class="car-list__add-btn">+ Додати новий</a>
+    }
 
     <p class="car-list__debug">
       Пошуковий запит: {{ searchQuery }} | Статус: {{ selectedStatus }}

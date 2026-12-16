@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { Car, CarStatus } from '../../../shared/models/car.model';
 import { CarService } from '../../../shared/services/car';
 import { CarCard } from '../../../shared/components/car-card/car-card';
+import { AuthService } from '../../../core/services/auth';
 
 @Component({
   selector: 'auto-car-list',
@@ -15,8 +16,10 @@ import { CarCard } from '../../../shared/components/car-card/car-card';
 })
 export class CarList implements OnInit {
   private readonly carService = inject(CarService);
+  private readonly authService = inject(AuthService);
 
   products$!: Observable<Car[]>;
+  readonly isLoggedIn$ = this.authService.isAuth$;
   searchQuery = '';
   selectedStatus: string = 'All';
 

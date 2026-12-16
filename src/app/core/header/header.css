@@ -1,11 +1,61 @@
-﻿.auto-header {
-  background-color: var(--primary-color);
-  color: var(--text-color);
-  border-bottom: 3px solid var(--accent-color);
-  padding: 16px 24px;
+.auto-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  background: #0f172a;
+  color: #f8fafc;
 }
 
-.auto-header h1 {
-  margin: 0;
-  font-size: 24px;
+.brand-link {
+  color: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.nav-link--accent {
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.nav-link--accent:hover {
+  background: #1d4ed8;
+  text-decoration: none;
+}
+
+.nav-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
