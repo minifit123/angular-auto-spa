@@ -1,10 +1,11 @@
 ﻿import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Car, CarStatus } from '../../models/car.model';
 
 @Component({
   selector: 'auto-car-card',
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule, DatePipe, RouterLink],
   templateUrl: './car-card.html',
   styleUrl: './car-card.css',
 })
