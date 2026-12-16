@@ -27,6 +27,11 @@ export const CARS: Car[] = [
     releaseDate: new Date('2025-01-20'),
     status: CarStatus.Reserved,
     tags: ['преміум', '4x4', 'кросовер'],
+    specs: {
+      engine: '3.0L Turbo I6',
+      transmission: '8-AT',
+      fuelType: 'Бензин',
+    },
     isFeatured: true,
   },
   {
