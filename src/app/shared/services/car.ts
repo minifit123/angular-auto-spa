@@ -6,6 +6,7 @@ import {
   delay,
   distinctUntilChanged,
   map,
+  of,
 } from 'rxjs';
 import { Car, CarStatus } from '../models/car.model';
 import { FilterOptions } from '../models/filter-options.model';
@@ -56,8 +57,10 @@ export class CarService {
     return this.items$.pipe(delay(1000));
   }
 
-  getById(id: number): Car | undefined {
-    return this.items.find((item) => item.id === id);
+  getById(id: number | string): Observable<Car | undefined> {
+    const numericId = Number(id);
+    const found = this.items.find((item) => item.id === numericId);
+    return of(found).pipe(delay(1000));
   }
 
   deleteItem(id: number): void {
