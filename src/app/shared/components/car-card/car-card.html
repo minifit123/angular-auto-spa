@@ -1,4 +1,8 @@
-﻿<article class="car-card" [class.car-card--featured]="car.price >= 35000 || car.isFeatured">
+﻿<article
+  class="car-card"
+  [class.car-card--featured]="car.price >= 35000 || car.isFeatured"
+  [autoHighlight]="'#3949ab'"
+>
   <img [src]="car.imageUrl" [alt]="car.title" class="car-card__image" />
 
   <div class="car-card__body">
@@ -35,7 +39,7 @@
       </div>
     }
 
-    <p class="car-card__description">{{ car.description }}</p>
+    <p class="car-card__description">{{ car.description | truncate:60 }}</p>
 
     <div class="car-card__meta">
       <strong class="car-card__price">{{ car.price | number:'1.0-0' }} $</strong>
