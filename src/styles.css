@@ -1,1 +1,14 @@
-﻿@import 'ngx-toastr/toastr';
+@import 'ngx-toastr/toastr';
+
+:root {
+  --primary-color: #1e3a8a;
+  --text-color: #ffffff;
+  --accent-color: #3b82f6;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
