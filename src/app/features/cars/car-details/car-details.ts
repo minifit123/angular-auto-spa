@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Car, CarStatus } from '../../../shared/models/car.model';
 import { CarService } from '../../../shared/services/car';
+import { StatusColorPipe } from '../../../shared/pipes/status-color-pipe';
 
 @Component({
   selector: 'auto-car-details',
-  imports: [CommonModule, RouterLink, DatePipe],
+  imports: [CommonModule, RouterLink, DatePipe, StatusColorPipe],
   templateUrl: './car-details.html',
   styleUrl: './car-details.css',
 })

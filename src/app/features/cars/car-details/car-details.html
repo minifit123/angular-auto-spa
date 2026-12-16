@@ -16,9 +16,7 @@
           <h1 class="car-details__title">{{ car.title }}</h1>
           <span
             class="car-details__badge"
-            [class.is-available]="car.status === CarStatus.Available"
-            [class.is-reserved]="car.status === CarStatus.Reserved"
-            [class.is-sold]="car.status === CarStatus.Sold"
+            [style.backgroundColor]="car.status | statusColor"
           >
             {{ car.status }}
           </span>
