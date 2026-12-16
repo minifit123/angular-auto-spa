@@ -1,12 +1,1 @@
-﻿:root {
-  --primary-color: #1e3a8a;
-  --accent-color: #f59e0b;
-  --text-color: #ffffff;
-  --bg-color: #f8fafc;
-}
-
-body {
-  margin: 0;
-  background-color: var(--bg-color);
-  font-family: Arial, sans-serif;
-}
+﻿@import 'ngx-toastr/toastr';
