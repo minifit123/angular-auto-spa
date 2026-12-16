@@ -40,6 +40,10 @@ export class CarList implements OnInit {
 
   handleCardAction(id: number): void {
     console.log(`Користувач натиснув кнопку на товарі з ID: ${id}`);
-    this.carService.deleteItem(id);
+    this.carService.deleteItem(id).subscribe({
+      error: () => {
+        // Error notification is handled inside CarService via catchError + ToastrService
+      },
+    });
   }
 }

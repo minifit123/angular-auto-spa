@@ -87,7 +87,13 @@ export class CarForm {
       isFeatured: raw.isFeatured,
     };
 
-    this.carService.addItem(newCar);
-    void this.router.navigate(['/cars']);
+    this.carService.addItem(newCar).subscribe({
+      next: () => {
+        void this.router.navigate(['/cars']);
+      },
+      error: () => {
+        // Error notification is handled inside CarService via catchError + ToastrService
+      },
+    });
   }
 }
