@@ -1,13 +1,5 @@
 ﻿import { Injectable } from '@angular/core';
-import {
-  BehaviorSubject,
-  Observable,
-  debounceTime,
-  delay,
-  distinctUntilChanged,
-  map,
-  of,
-} from 'rxjs';
+import { BehaviorSubject, Observable, delay, of } from 'rxjs';
 import { Car, CarStatus } from '../models/car.model';
 import { FilterOptions } from '../models/filter-options.model';
 import { CARS } from '../mock-data';
@@ -17,7 +9,7 @@ import { CARS } from '../mock-data';
 })
 export class CarService {
   private items: Car[] = [...CARS];
-  private itemsSubject$ = new BehaviorSubject<Car[]>(this.items);
+  private itemsSubject$ = new BehaviorSubject<Car[]>([...this.items]);
   public items$ = this.itemsSubject$.asObservable();
 
   private filterSubject$ = new BehaviorSubject<FilterOptions>({
@@ -26,46 +18,46 @@ export class CarService {
   });
 
   constructor() {
-    this.filterSubject$
-      .pipe(
-        debounceTime(500),
-        distinctUntilChanged(
-          (prev, curr) => prev.query === curr.query && prev.status === curr.status
-        ),
-        map((options) => {
-          const query = options.query.trim().toLowerCase();
+    this.filterSubject$.subscribe(() => {
+      this.applyFilters();
+    });
+  }
 
-          return this.items.filter((item) => {
-            const matchesTitle = item.title.toLowerCase().includes(query);
-            const targetStatus =
-              options.status === 'All'
-                ? null
-                : CarStatus[options.status as keyof typeof CarStatus];
-            const matchesStatus =
-              options.status === 'All' || item.status === targetStatus;
+  private applyFilters(): void {
+    const { query, status } = this.filterSubject$.value;
+    const normalizedQuery = query.trim().toLowerCase();
 
-            return matchesTitle && matchesStatus;
-          });
-        })
-      )
-      .subscribe((filteredResult) => {
-        this.itemsSubject$.next(filteredResult);
-      });
+    const filteredResult = this.items.filter((item) => {
+      const matchesTitle = item.title.toLowerCase().includes(normalizedQuery);
+      const targetStatus =
+        status === 'All' ? null : CarStatus[status as keyof typeof CarStatus];
+      const matchesStatus = status === 'All' || item.status === targetStatus;
+
+      return matchesTitle && matchesStatus;
+    });
+
+    this.itemsSubject$.next(filteredResult);
   }
 
   getAll(): Observable<Car[]> {
-    return this.items$.pipe(delay(1000));
+    return this.items$.pipe(delay(400));
   }
 
   getById(id: number | string): Observable<Car | undefined> {
     const numericId = Number(id);
     const found = this.items.find((item) => item.id === numericId);
-    return of(found).pipe(delay(1000));
+    return of(found).pipe(delay(400));
+  }
+
+  addItem(newItem: Car): void {
+    const currentItems = this.itemsSubject$.value ? [...this.items] : [...this.items];
+    this.items = [newItem, ...currentItems];
+    this.applyFilters();
   }
 
   deleteItem(id: number): void {
     this.items = this.items.filter((item) => item.id !== id);
-    this.itemsSubject$.next([...this.items]);
+    this.applyFilters();
   }
 
   filterItems(query: string, status: string): void {
