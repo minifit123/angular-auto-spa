@@ -1,0 +1,133 @@
+﻿.car-details {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.car-details__top {
+  margin-bottom: 16px;
+}
+
+.car-details__back {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #f0f2f5;
+  color: #1a237e;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.car-details__back:hover {
+  background-color: #e0e4eb;
+}
+
+.car-details__card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.car-details__image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.car-details__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.car-details__title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.car-details__badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #e0e0e0;
+  color: #333333;
+}
+
+.car-details__badge.is-available {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+.car-details__badge.is-reserved {
+  background-color: #fff8e1;
+  color: #8d6e00;
+}
+
+.car-details__badge.is-sold {
+  background-color: #ffebee;
+  color: #b71c1c;
+}
+
+.car-details__price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a237e;
+  margin: 12px 0 6px;
+}
+
+.car-details__date {
+  color: #666666;
+  margin: 0 0 12px;
+}
+
+.car-details__description {
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.car-details__specs h2,
+.car-details__tags h2 {
+  font-size: 1.1rem;
+  margin: 16px 0 8px;
+}
+
+.car-details__specs ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.car-details__specs li {
+  margin-bottom: 4px;
+}
+
+.car-details__tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.car-details__tag {
+  background-color: #eef2ff;
+  color: #1a237e;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.car-details__loading {
+  padding: 24px;
+  text-align: center;
+  font-size: 1.1rem;
+}

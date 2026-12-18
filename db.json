@@ -1,0 +1,137 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Toyota Corolla Hybrid",
+      "description": "Надійний гібридний седан для міста та далеких поїздок із низькою витратою пального.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PHJlY3Qgd2lkdGg9JzYwMCcgaGVpZ2h0PScyMjAnIHJ4PScxMicgZmlsbD0nIzFlM2E4YScvPjx0ZXh0IHg9JzUwJScgeT0nNTQlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjZmZmZmZmJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzM2JyBmb250LXdlaWdodD0nNzAwJz5Ub3lvdGEgQ29yb2xsYTwvdGV4dD48L3N2Zz4=",
+      "price": 24500,
+      "releaseDate": "2024-03-15T00:00:00.000Z",
+      "status": "В наявності",
+      "tags": [
+        "гібрид",
+        "економічний",
+        "седан"
+      ],
+      "specs": {
+        "engine": "1.8L Hybrid",
+        "transmission": "e-CVT",
+        "fuelType": "Гібрид"
+      },
+      "isDiscount": true,
+      "isFeatured": false
+    },
+    {
+      "id": 2,
+      "title": "BMW X5 xDrive40i",
+      "description": "Преміальний кросовер із повним приводом, динамічним двигуном та комфортним салоном.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PHJlY3Qgd2lkdGg9JzYwMCcgaGVpZ2h0PScyMjAnIHJ4PScxMicgZmlsbD0nIzFlMjkzYicvPjx0ZXh0IHg9JzUwJScgeT0nNTQlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjZmZmZmZmJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzM2JyBmb250LXdlaWdodD0nNzAwJz5CTVcgWDU8L3RleHQ+PC9zdmc+",
+      "price": 68900,
+      "releaseDate": "2025-01-20T00:00:00.000Z",
+      "status": "Заброньовано",
+      "tags": [
+        "преміум",
+        "4x4",
+        "кросовер"
+      ],
+      "specs": {
+        "engine": "3.0L Turbo I6",
+        "transmission": "8-AT",
+        "fuelType": "Бензин"
+      },
+      "isDiscount": false,
+      "isFeatured": true
+    },
+    {
+      "id": 3,
+      "title": "Volkswagen ID.4 Pro",
+      "description": "Сучасний електрокросовер із великим запасом ходу та швидкою зарядкою.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PHJlY3Qgd2lkdGg9JzYwMCcgaGVpZ2h0PScyMjAnIHJ4PScxMicgZmlsbD0nIzAyODRjNycvPjx0ZXh0IHg9JzUwJScgeT0nNTQlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjZmZmZmZmJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzM2JyBmb250LXdlaWdodD0nNzAwJz5WVyBJRC40PC90ZXh0Pjwvc3ZnPg==",
+      "price": 39200,
+      "releaseDate": "2024-08-10T00:00:00.000Z",
+      "status": "В наявності",
+      "tags": [
+        "електро",
+        "кросовер",
+        "сучасний"
+      ],
+      "specs": {
+        "engine": "150 kW Electric",
+        "transmission": "1-speed",
+        "fuelType": "Електро"
+      },
+      "isDiscount": true,
+      "isFeatured": true
+    },
+    {
+      "id": 4,
+      "title": "Mazda MX-5 Miata",
+      "description": "Легкий задньопривідний родстер для яскравих емоцій за кермом.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PHJlY3Qgd2lkdGg9JzYwMCcgaGVpZ2h0PScyMjAnIHJ4PScxMicgZmlsbD0nIzk5MWIxYicvPjx0ZXh0IHg9JzUwJScgeT0nNTQlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjZmZmZmZmJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzM2JyBmb250LXdlaWdodD0nNzAwJz5NYXpkYSBNWC01PC90ZXh0Pjwvc3ZnPg==",
+      "price": 31400,
+      "releaseDate": "2023-05-05T00:00:00.000Z",
+      "status": "Продано",
+      "tags": [
+        "родстер",
+        "спорт",
+        "задній привід"
+      ],
+      "specs": {
+        "engine": "2.0L Skyactiv-G",
+        "transmission": "6-MT",
+        "fuelType": "Бензин"
+      },
+      "isDiscount": false,
+      "isFeatured": false
+    },
+    {
+      "id": 5,
+      "title": "Skoda Octavia A8",
+      "description": "Практичний ліфтбек із містким багажником, комфортними асистентами та ощадливим мотором.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PHJlY3Qgd2lkdGg9JzYwMCcgaGVpZ2h0PScyMjAnIHJ4PScxMicgZmlsbD0nIzE2NjUzNCcvPjx0ZXh0IHg9JzUwJScgeT0nNTQlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjZmZmZmZmJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzM2JyBmb250LXdlaWdodD0nNzAwJz5Ta29kYSBPY3RhdmlhPC90ZXh0Pjwvc3ZnPg==",
+      "price": 22800,
+      "releaseDate": "2024-11-12T00:00:00.000Z",
+      "status": "В наявності",
+      "tags": [
+        "сімейний",
+        "універсальний",
+        "дизель"
+      ],
+      "specs": {
+        "engine": "2.0L TDI",
+        "transmission": "7-DSG",
+        "fuelType": "Дизель"
+      },
+      "isDiscount": false,
+      "isFeatured": false
+    },
+    {
+      "id": 6,
+      "title": "Hyundai Ioniq 6",
+      "description": "Аеродинамічний електроседан із футуристичним дизайном і високою автономністю.",
+      "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PHJlY3Qgd2lkdGg9JzYwMCcgaGVpZ2h0PScyMjAnIHJ4PScxMicgZmlsbD0nIzMzNDE1NScvPjx0ZXh0IHg9JzUwJScgeT0nNTQlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPScjZmZmZmZmJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzM2JyBmb250LXdlaWdodD0nNzAwJz5IeXVuZGFpIElvbmlxIDY8L3RleHQ+PC9zdmc+",
+      "price": 44600,
+      "releaseDate": "2025-02-18T00:00:00.000Z",
+      "status": "Заброньовано",
+      "tags": [
+        "електро",
+        "седан",
+        "бізнес"
+      ],
+      "specs": {
+        "engine": "168 kW Electric",
+        "transmission": "1-speed",
+        "fuelType": "Електро"
+      },
+      "isDiscount": true,
+      "isFeatured": true
+    }
+  ],
+  "users": [
+    {
+      "email": "ellektro73@gmail.com",
+      "password": "$2a$10$WWmlhSFHLgA9JftqkQPfpeO4zT0/04AG8b7ubY4k1QFc4NQCdI9NS",
+      "id": 1
+    }
+  ]
+}

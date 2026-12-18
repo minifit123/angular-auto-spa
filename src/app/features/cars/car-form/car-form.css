@@ -1,0 +1,143 @@
+﻿.car-form-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.car-form-page__top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.car-form-page__back {
+  color: #1a237e;
+  text-decoration: none;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.car-form-page__title {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #111827;
+}
+
+.car-form {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field__label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #1f2937;
+}
+
+.form-field__input,
+.form-field__textarea,
+.form-field__select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #fff;
+}
+
+.form-field__input:focus,
+.form-field__textarea:focus,
+.form-field__select:focus {
+  outline: none;
+  border-color: #3949ab;
+  box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.14);
+}
+
+.form-field__input.ng-invalid.ng-touched,
+.form-field__textarea.ng-invalid.ng-touched {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.form-field__errors {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-field__error {
+  color: #dc2626;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.form-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.form-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #374151;
+  cursor: pointer;
+}
+
+.car-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.car-form__submit {
+  background-color: #1a237e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.car-form__submit:hover:not(:disabled) {
+  background-color: #283593;
+}
+
+.car-form__submit:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.car-form__cancel {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.92rem;
+  padding: 10px 14px;
+}

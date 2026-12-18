@@ -1,3 +1,17 @@
-﻿<header class="auto-header">
-  <h1>{{ headerConfig.title }}</h1>
+<header class="auto-header">
+  <div class="brand">
+    <a routerLink="/cars" class="brand-link">{{ headerConfig.title }}</a>
+  </div>
+
+  <nav class="nav-links" aria-label="Головна навігація">
+    <a routerLink="/cars" class="nav-link">Каталог</a>
+
+    @if (isLoggedIn$ | async) {
+      <a routerLink="/car/new" class="nav-link">Додати авто</a>
+      <button type="button" class="nav-btn" (click)="onLogout()">Вийти</button>
+    } @else {
+      <a routerLink="/login" class="nav-link">Увійти</a>
+      <a routerLink="/register" class="nav-link nav-link--accent">Реєстрація</a>
+    }
+  </nav>
 </header>

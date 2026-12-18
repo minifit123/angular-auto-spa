@@ -1,0 +1,77 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <h2>Реєстрація</h2>
+    <p class="auth-subtitle">Створіть обліковий запис для роботи з каталогом</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-field">
+        <label for="register-email">Email</label>
+        <input
+          id="register-email"
+          type="email"
+          formControlName="email"
+          placeholder="user@example.com"
+        />
+        @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+          <small class="error-text">
+            @if (registerForm.controls.email.hasError('required')) {
+              Вкажіть email
+            } @else if (registerForm.controls.email.hasError('email')) {
+              Некоректний формат email
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="register-password">Пароль</label>
+        <input
+          id="register-password"
+          type="password"
+          formControlName="password"
+          placeholder="Мінімум 6 символів"
+        />
+        @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+          <small class="error-text">
+            @if (registerForm.controls.password.hasError('required')) {
+              Вкажіть пароль
+            } @else if (registerForm.controls.password.hasError('minlength')) {
+              Пароль має містити щонайменше 6 символів
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="register-confirm-password">Підтвердження пароля</label>
+        <input
+          id="register-confirm-password"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Повторіть пароль"
+        />
+        @if (
+          registerForm.controls.confirmPassword.touched &&
+          (registerForm.controls.confirmPassword.invalid ||
+            registerForm.hasError('passwordMismatch'))
+        ) {
+          <small class="error-text">
+            @if (registerForm.controls.confirmPassword.hasError('required')) {
+              Підтвердіть пароль
+            } @else if (registerForm.hasError('passwordMismatch')) {
+              Паролі не збігаються
+            }
+          </small>
+        }
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Реєстрація...' : 'Зареєструватися' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Вже є акаунт? <a routerLink="/login">Увійти</a>
+    </p>
+  </div>
+</section>

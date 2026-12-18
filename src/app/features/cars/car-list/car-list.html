@@ -1,0 +1,51 @@
+<section class="car-list">
+  <h1 class="car-list__title">Каталог автомобілів</h1>
+
+  <div class="car-list__toolbar">
+    <input
+      #searchInput
+      type="text"
+      class="car-list__search"
+      placeholder="Пошук..."
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="filterItems()"
+    />
+
+    <select
+      class="car-list__select"
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="filterItems()"
+    >
+      <option value="All">Усі статуси</option>
+      @for (key of statusKeys; track key) {
+        <option [value]="key">{{ CarStatus[key] }}</option>
+      }
+    </select>
+
+    <button
+      type="button"
+      class="car-list__reset-btn"
+      (click)="resetFilters(searchInput)"
+    >
+      Очистити фільтри
+    </button>
+
+    @if (isLoggedIn$ | async) {
+      <a routerLink="/car/new" class="car-list__add-btn">+ Додати новий</a>
+    }
+
+    <p class="car-list__debug">
+      Пошуковий запит: {{ searchQuery }} | Статус: {{ selectedStatus }}
+    </p>
+  </div>
+
+  @if (products$ | async; as cars) {
+    <div class="car-list__grid">
+      @for (car of cars; track car.id) {
+        <auto-car-card [car]="car" (actionClick)="handleCardAction($event)" />
+      }
+    </div>
+  } @else {
+    <p class="car-list__loading">Завантаження автомобілів...</p>
+  }
+</section>

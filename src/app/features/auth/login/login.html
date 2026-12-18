@@ -1,0 +1,54 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <h2>Вхід до системи</h2>
+    <p class="auth-subtitle">Увійдіть, щоб додавати та керувати автомобілями</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-field">
+        <label for="login-email">Email</label>
+        <input
+          id="login-email"
+          type="email"
+          formControlName="email"
+          placeholder="user@example.com"
+        />
+        @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+          <small class="error-text">
+            @if (loginForm.controls.email.hasError('required')) {
+              Вкажіть email
+            } @else if (loginForm.controls.email.hasError('email')) {
+              Некоректний формат email
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="login-password">Пароль</label>
+        <input
+          id="login-password"
+          type="password"
+          formControlName="password"
+          placeholder="Мінімум 6 символів"
+        />
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small class="error-text">
+            @if (loginForm.controls.password.hasError('required')) {
+              Вкажіть пароль
+            } @else if (loginForm.controls.password.hasError('minlength')) {
+              Пароль має містити щонайменше 6 символів
+            }
+          </small>
+        }
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Вхід...' : 'Увійти' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Немає акаунту? <a routerLink="/register">Зареєструватися</a>
+    </p>
+  </div>
+</section>

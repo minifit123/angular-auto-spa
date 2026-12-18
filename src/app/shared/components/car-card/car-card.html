@@ -1,0 +1,77 @@
+﻿<article
+  class="car-card"
+  [class.car-card--featured]="car.price >= 35000 || car.isFeatured"
+  [autoHighlight]="'#3949ab'"
+>
+  <img [src]="car.imageUrl" [alt]="car.title" class="car-card__image" />
+
+  <div class="car-card__body">
+    <div class="car-card__top">
+      <h2 class="car-card__title">
+        <a [routerLink]="['/car', car.id]" class="car-card__link">{{ car.title }}</a>
+      </h2>
+
+      @switch (car.status) {
+        @case (CarStatus.Available) {
+          <span class="car-card__status car-card__status--available">
+            <span class="status-dot"></span> {{ car.status }}
+          </span>
+        }
+        @case (CarStatus.Reserved) {
+          <span class="car-card__status car-card__status--reserved">
+            <span class="status-dot"></span> {{ car.status }}
+          </span>
+        }
+        @case (CarStatus.Sold) {
+          <span class="car-card__status car-card__status--sold">
+            <span class="status-dot"></span> {{ car.status }}
+          </span>
+        }
+        @default {
+          <span class="car-card__status">{{ car.status }}</span>
+        }
+      }
+    </div>
+
+    @if (car.isDiscount) {
+      <div class="car-card__badges">
+        <span class="car-card__badge car-card__badge--discount">Акція</span>
+      </div>
+    }
+
+    <p class="car-card__description">{{ car.description | truncate:60 }}</p>
+
+    <div class="car-card__meta">
+      <strong class="car-card__price">{{ car.price | number:'1.0-0' }} $</strong>
+      <span class="car-card__date">Дата: {{ car.releaseDate | date:'dd.MM.yyyy' }}</span>
+    </div>
+
+    <ul class="car-card__specs">
+      <li><strong>Двигун:</strong> {{ car.specs?.engine }}</li>
+      <li><strong>КПП:</strong> {{ car.specs?.transmission }}</li>
+      <li><strong>Пальне:</strong> {{ car.specs?.fuelType }}</li>
+    </ul>
+
+    <div class="car-card__tags">
+      @for (tag of car.tags; track tag) {
+        <span class="car-card__tag">#{{ tag }}</span>
+      }
+    </div>
+
+    <div class="car-card__actions">
+      <a [routerLink]="['/car', car.id]" class="car-card__btn car-card__btn--details">
+        Детальніше
+      </a>
+
+      @if (car.status === CarStatus.Available) {
+        <button type="button" class="car-card__btn car-card__btn--primary" (click)="onBtnClick()">
+          Забронювати
+        </button>
+      } @else {
+        <button type="button" class="car-card__btn car-card__btn--disabled" disabled>
+          Недоступно
+        </button>
+      }
+    </div>
+  </div>
+</article>

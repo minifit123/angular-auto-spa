@@ -1,0 +1,57 @@
+﻿<section class="car-details">
+  <div class="car-details__top">
+    <a routerLink="/cars" class="car-details__back">← Назад</a>
+  </div>
+
+  @if (car$ | async; as car) {
+    <article class="car-details__card">
+      <img
+        [src]="car.imageUrl"
+        [alt]="car.title"
+        class="car-details__image"
+      />
+
+      <div class="car-details__info">
+        <div class="car-details__header">
+          <h1 class="car-details__title">{{ car.title }}</h1>
+          <span
+            class="car-details__badge"
+            [style.backgroundColor]="car.status | statusColor"
+          >
+            {{ car.status }}
+          </span>
+        </div>
+
+        <p class="car-details__price">{{ car.price | number:'1.0-0' }} $</p>
+        <p class="car-details__date">
+          Дата додавання/випуску: {{ car.releaseDate | date:'dd.MM.yyyy' }}
+        </p>
+        <p class="car-details__description">{{ car.description }}</p>
+
+        @if (car.specs) {
+          <div class="car-details__specs">
+            <h2>Характеристики</h2>
+            <ul>
+              <li><strong>Двигун:</strong> {{ car.specs.engine }}</li>
+              <li><strong>КПП:</strong> {{ car.specs.transmission }}</li>
+              <li><strong>Пальне:</strong> {{ car.specs.fuelType }}</li>
+            </ul>
+          </div>
+        }
+
+        @if (car.tags.length > 0) {
+          <div class="car-details__tags">
+            <h2>Теги</h2>
+            <ul class="car-details__tag-list">
+              @for (tag of car.tags; track tag) {
+                <li class="car-details__tag">{{ tag }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </article>
+  } @else {
+    <p class="car-details__loading">Завантаження деталей автомобіля...</p>
+  }
+</section>
